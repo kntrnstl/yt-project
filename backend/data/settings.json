@@ -1,0 +1,7 @@
+{
+  "defaultFormat": "mp4",
+  "defaultAudioQuality": "192",
+  "defaultVideoQuality": "best",
+  "autoCleanup": true,
+  "theme": "light"
+}

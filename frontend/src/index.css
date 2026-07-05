@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Dark mode toggled by adding/removing the `dark` class on <html> (see ThemeContext) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Design tokens. Tailwind v4 auto-generates utilities from --color-* and
+  --font-* theme keys, so defining these gives us bg-accent, text-accent,
+  border-ink-border, font-display, etc. for free — no config file needed.
+*/
+@theme {
+  --color-accent: #e6cc00;
+  --color-accent-hover: #c9b200;
+  --color-accent-soft: #fdf6d8;
+
+  --color-ink: #17171c;
+  --color-ink-surface: #201f26;
+  --color-ink-border: #2f2e37;
+
+  --color-paper: #faf9f5;
+  --color-paper-surface: #ffffff;
+  --color-paper-border: #e7e4da;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+  Signature element: an animated diagonal "tape stripe" texture for the
+  active download progress bar — a nod to recording tape / VU meters,
+  tying the UI back to the subject (converting media) instead of a plain
+  flat progress fill.
+*/
+@keyframes tape-scroll {
+  from { background-position: 0 0; }
+  to { background-position: 28px 0; }
+}
+
+.tape-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(23, 23, 28, 0.14) 0px,
+    rgba(23, 23, 28, 0.14) 6px,
+    transparent 6px,
+    transparent 14px
+  );
+  background-size: 28px 28px;
+  animation: tape-scroll 0.9s linear infinite;
+}
+
+.dark .tape-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(250, 249, 245, 0.2) 0px,
+    rgba(250, 249, 245, 0.2) 6px,
+    transparent 6px,
+    transparent 14px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tape-stripes {
+    animation: none;
+  }
+}
